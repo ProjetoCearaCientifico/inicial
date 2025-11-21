@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Meta tag para responsividade -->
+    <title>Ceará Científico</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #f0f8ff; /* Cor de fundo suave */
+            color: #333333; /* Texto escuro para contraste */
+            overflow-x: hidden;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap; /* Permite que os itens se ajustem em várias linhas */
+            gap: 1.5rem; /* Espaço entre os itens */
+        }
+
+        header {
+            position: fixed; /* Fixa no topo da tela */
+            top: 0; left: 0; right: 0; /* Ocupa toda a largura */
+            background: rgba(98, 214, 213, 0.9); /* Verde musgo translúcido */
+            backdrop-filter: blur(6px); /* Desfoque de fundo */
+            display: flex; /* Alinha logo e menu */
+            justify-content: space-between; /* Espaço entre logo e navegação */
+            align-items: center; /* Centraliza verticalmente */
+            padding: 1rem 2rem; /* Espaçamento interno */
+            z-index: 1000; /* Fica acima dos outros elementos */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra para profundidade */
+        }
+
+        header .logo {
+            display: flex; /* Coloca ícone e texto lado a lado */
+            align-items: center;
+        }
+
+        header .logo img {
+            width: 50px; /* Tamanho da imagem */
+            height: auto; /* Mantém a proporção da imagem */
+            margin-right: 8px; /* Espaço entre a imagem e o texto */
+        }
+
+        nav a {
+            text-decoration: none; /* Remove sublinhado */
+            color: #333; /* Cor do texto do menu */
+            font-weight: bold; /* Negrito */
+            transition: color 0.3s; /* Transição suave */
+        }
+
+        nav a:hover {
+            color: #0077be; /* Cor ao passar o mouse */
+        }
+
+        .hero {
+            height: 100vh; /* Ocupa a tela toda */
+            background: url(https://segredosdomundo.r7.com/wp-content/uploads/2021/09/fundo-do-mar-estrutura-misterios-e-curiosidades-sobre-o-oceano-12.jpg) 
+                        no-repeat center center/cover; /* Imagem centralizada e cobrindo tudo */
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centraliza verticalmente */
+            align-items: center; /* Centraliza horizontalmente */
+            padding: 0 1rem;
+            text-align: center;
+            color: #F5F5F5;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0; /* Ocupa toda a área */
+            background: rgba(0, 50, 0, 0.5); /* Camada semi-transparente */
+            z-index: 0; /* Fica atrás do texto */
+        }
+
+        /* Conteúdo da seção hero */
+        .hero-content {
+            position: relative;
+            z-index: 1; /* Fica acima do overlay */
+            max-width: 700px; /* Limita largura do texto */
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif; /* Fonte elegante */
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7); /* Sombra para o texto */
+        }
+
+        /* Estilo das leaf-cards */
+        .impact-area {
+            display: flex;
+            flex-wrap: wrap; /* Permite que as cards se ajustem em várias linhas */
+            justify-content: center; /* Centraliza as cards */
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9); /* Fundo claro para contraste */
+            border-radius: 10px; /* Bordas arredondadas */
+            margin: 2rem; /* Margem ao redor da seção */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra para profundidade */
+        }
+
+        .leaf-card {
+            background: rgba(255, 255, 255, 1); /* Fundo branco */
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Borda clara */
+            border-radius: 10px; /* Bordas arredondadas */
+            padding: 1.5rem;
+            margin: 1rem; /* Espaço entre as cards */
+            width: 250px; /* Largura fixa das cards */
+            text-align: center; /* Centraliza o texto */
+            transition: transform 0.3s, box-shadow 0.3s; /* Efeito de transição */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Sombra leve */
+        }
+
+        .leaf-card:hover {
+            transform: scale(1.05); /* Aumenta a card ao passar o mouse */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Sombra mais forte ao passar o mouse */
+        }
+
+        .leaf-card h3 {
+            margin: 0 0 0.5rem; /* Margem inferior */
+            font-size: 1.5rem; /* Tamanho do título */
+            color: #0077be; /* Cor azul */
+        }
+
+        .leaf-card p {
+            font-size: 1rem; /* Tamanho do texto */
+            color: #333333; /* Cor do texto */
+        }
+
+        /* Media Queries para responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem; /* Tamanho do título menor em telas pequenas */
+            }
+
+            .leaf-card {
+                width: 90%; /* Largura das cards em telas pequenas */
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                flex-direction: column; /* Alinha logo e menu verticalmente */
+                padding: 1rem; /* Reduz o padding */
+            }
+
+            nav ul {
+                flex-direction: column; /* Alinha os itens do menu verticalmente */
+                align-items: center; /* Centraliza os itens */
+            }
+
+            .hero h1 {
+                font-size: 2rem; /* Tamanho do título ainda menor em telas muito pequenas */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="C:\Users\iasmy\OneDrive\Desktop\Logo_Terra_e_Mar_Subaquático-removebg-preview.png" alt="Logo Conexão Sustentável"> <!-- Substitua pelo caminho da sua imagem -->
+            Conexão Sustentável
+        </div>
+        <nav>
+            <ul>
+                <li><a href="https://projetocearacientifico.github.io/baixoo/">O que vive lá em baixo</a></li>
+                <li><a href="https://projetocearacientifico.github.io/ameacas/">Ameaças à vida Marinha</a></li>
+                <li><a href="https://projetocearacientifico.github.io/sustentabilidad/">Sustentabilidade na prática</a></li>
+                <li><a href="https://projetocearacientifico.github.io/curiosidades1/">Curiosidades do fundo do mar</a></li>
+                <li><a href="https://projetocearacientifico.github.io/quiz_novo/">Quiz</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section>
+        <div>
+            <h1>Preservar com sustentabilidade é garantir que a beleza da vida marinha nunca perca o fôlego.</h1>
+        </div>
+    </section>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Preservar com sustentabilidade é garantir que a beleza da vida marinha nunca perca o fôlego.</h1>
+        </div>
+    </section>
+    <section class="impact-area">
+        <div class="leaf-card" tabindex="0">
+            <h3>Vida de baixo d'água</h3>
+            <p>Descubra as curiosidades fascinantes do oceano.</p>
+        </div>
+        <div class="leaf-card" tabindex="0">
+            <h3>Reciclagem</h3>
+            <p>Reduza, reutilize e recicle para minimizar o impacto ambiental.</p>
+        </div>
+        <div class="leaf-card" tabindex="0">
+            <h3>Preservação</h3>
+            <p>Práticas para preservar nosso recurso mais precioso.</p>
+        </div>
+        <div class="leaf-card" tabindex="0">
+            <h3>Agricultura Sustentável</h3>
+            <p>Técnicas que promovem o equilíbrio entre produção e meio ambiente.</p>
+        </div>
+    </section>
+</body>
+</html>
